@@ -1,0 +1,85 @@
+.phases {
+  display: flex;
+  flex-direction: column;
+}
+
+.phase {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--sp-4);
+  scroll-margin-top: 72px;
+}
+
+.phase__spine {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* The connecting line between phases — drawn on the spine column so it runs
+   continuously through the whole sequence. */
+.phase__spine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+.phase:first-child .phase__spine::before {
+  top: 12px;
+}
+.phase:last-child .phase__spine::before {
+  bottom: calc(100% - 12px);
+}
+
+.phase__dot {
+  position: relative;
+  margin-top: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--bg-canvas);
+  border: 2px solid var(--accent);
+}
+
+.phase__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-7);
+}
+
+.phase__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.phase__ordinal {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.phase__title {
+  font-size: var(--fs-lg);
+}
+
+.phase__effort {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--fg-dim);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px var(--sp-3);
+}
+
+.phase .section__title {
+  font-size: var(--fs-base);
+  border-bottom-color: var(--border);
+}

@@ -1,0 +1,228 @@
+/* ---------------------------------------------------------------------------
+   Design tokens.
+   Dark-first: this is a map you stare at for long stretches, and a dark canvas
+   makes the track colours carry the information instead of competing with a
+   bright background.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #0b0f14;
+  --bg-surface: #121821;
+  --bg-surface-2: #182029;
+  --bg-raised: #1e2833;
+  --bg-inset: #0d1218;
+
+  /* Text */
+  --fg: #e6edf3;
+  --fg-muted: #9aa8b6;
+  --fg-dim: #6b7885;
+  --fg-inverse: #0b0f14;
+
+  /* Lines */
+  --border: #232e3a;
+  --border-strong: #33414f;
+  --edge-hierarchy: #3a4855;
+  --edge-cross: #6b7885;
+
+  /* Track palette. Each track owns a hue; the -dim variant is for resting
+     chips, the base for hover/focus, the -wash for translucent fills. */
+  --track-trunk: #7dd3fc;
+  --track-trunk-dim: #38667f;
+  --track-trunk-wash: rgba(125, 211, 252, 0.12);
+
+  --track-market-data: #fbbf7d;
+  --track-market-data-dim: #7f5a38;
+  --track-market-data-wash: rgba(251, 191, 125, 0.12);
+
+  --track-execution: #86efac;
+  --track-execution-dim: #3d7a55;
+  --track-execution-wash: rgba(134, 239, 172, 0.12);
+
+  --track-quant-infra: #c4b5fd;
+  --track-quant-infra-dim: #5f5490;
+  --track-quant-infra-wash: rgba(196, 181, 253, 0.12);
+
+  --track-frontier: #f9a8d4;
+  --track-frontier-dim: #8a4f6c;
+  --track-frontier-wash: rgba(249, 168, 212, 0.12);
+
+  /* Semantic */
+  --accent: #7dd3fc;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --ok: #4ade80;
+
+  /* Node kinds */
+  --node-problem-ring: #fbbf24;
+
+  /* Type */
+  --font-sans: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+  --fs-2xl: 38px;
+
+  /* Space */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 420ms;
+
+  color-scheme: dark;
+}
+
+/* Per-track custom properties, applied by [data-track] on any element so a
+   node, card, badge or page header can all colour themselves the same way. */
+[data-track='trunk'] {
+  --track: var(--track-trunk);
+  --track-dim: var(--track-trunk-dim);
+  --track-wash: var(--track-trunk-wash);
+}
+[data-track='market-data'] {
+  --track: var(--track-market-data);
+  --track-dim: var(--track-market-data-dim);
+  --track-wash: var(--track-market-data-wash);
+}
+[data-track='execution'] {
+  --track: var(--track-execution);
+  --track-dim: var(--track-execution-dim);
+  --track-wash: var(--track-execution-wash);
+}
+[data-track='quant-infra'] {
+  --track: var(--track-quant-infra);
+  --track-dim: var(--track-quant-infra-dim);
+  --track-wash: var(--track-quant-infra-wash);
+}
+[data-track='frontier'] {
+  --track: var(--track-frontier);
+  --track-dim: var(--track-frontier-dim);
+  --track-wash: var(--track-frontier-wash);
+}
+
+/* ---------------------------------------------------------------------------
+   Progress states.
+   Nothing sets these today: `useProgress` returns 'none' for every id. The CSS
+   exists so that turning progress on later is a one-file change with zero
+   restyling work.
+--------------------------------------------------------------------------- */
+[data-status='done'] {
+  --status-ring: var(--ok);
+}
+[data-status='in-progress'] {
+  --status-ring: var(--warn);
+}
+[data-status='none'] {
+  --status-ring: transparent;
+}
+
+/* --------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+kbd,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+code {
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.05em 0.35em;
+}
+
+kbd {
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  padding: 0.1em 0.4em;
+  font-size: var(--fs-xs);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

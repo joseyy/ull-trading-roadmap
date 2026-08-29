@@ -1,0 +1,24 @@
+.track-group {
+  border: 1px solid var(--track-dim);
+  border-radius: var(--radius-lg);
+  background: var(--track-wash);
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.track-group[data-dimmed] {
+  opacity: 0.2;
+}
+
+.track-group__label {
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--track);
+  opacity: 0.75;
+  white-space: nowrap;
+}

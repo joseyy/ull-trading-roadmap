@@ -1,0 +1,135 @@
+.lib {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.lib__row {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+}
+
+.lib__row.is-held {
+  border-left-color: var(--ok);
+}
+
+.lib__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.lib__title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-size: var(--fs-base);
+  font-weight: 600;
+}
+
+.lib__row:not(.is-held) .lib__title span:first-child {
+  color: var(--fg-muted);
+}
+
+.lib__year {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--fg-dim);
+  font-weight: 400;
+}
+
+.lib__author {
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+}
+
+.lib__note {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--fg-dim);
+  max-width: 60ch;
+}
+
+.lib__path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  font-size: var(--fs-xs);
+}
+
+.lib__path code {
+  font-size: 11px;
+  color: var(--fg-dim);
+  background: var(--bg-inset);
+  word-break: break-all;
+}
+
+.lib__size {
+  font-family: var(--font-mono);
+  color: var(--ok);
+}
+
+.lib__cites {
+  border-left: 1px solid var(--border);
+  padding-left: var(--sp-4);
+  min-width: 0;
+}
+
+.lib__cites-head {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  margin-bottom: var(--sp-2);
+}
+
+.lib__cites ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.lib__cites li {
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+
+.lib__from {
+  color: var(--fg-dim);
+}
+
+.lib__toggle {
+  cursor: pointer;
+  background: transparent;
+  font-family: var(--font-mono);
+}
+.lib__toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 780px) {
+  .lib__row {
+    grid-template-columns: 1fr;
+  }
+  .lib__cites {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: var(--sp-3);
+  }
+}

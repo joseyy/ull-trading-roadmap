@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low-Latency Trading Systems Roadmap</title>
+  <style>
+    :root {
+      --paper: #f7f1e8;
+      --ink: #1f2a33;
+      --muted: #58646d;
+      --line: rgba(56, 74, 88, 0.2);
+      --panel: rgba(255, 252, 246, 0.92);
+      --panel-strong: rgba(255, 253, 248, 0.98);
+      --blue: #18485d;
+      --teal: #1f5568;
+      --sand: #f4e1d1;
+      --leaf: #dcece1;
+      --lav: #e7e2f0;
+      --sage: #e7efe2;
+      --gold: #c79656;
+      --shadow: 0 18px 44px rgba(35, 43, 52, 0.12);
+      --ring: rgba(24, 72, 93, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(24, 72, 93, 0.08), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(179, 110, 52, 0.08), transparent 32%),
+        linear-gradient(180deg, #fbf8f2 0%, var(--paper) 100%);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    main {
+      width: min(1240px, calc(100% - 32px));
+      margin: 28px auto 56px;
+    }
+
+    header {
+      border-radius: 30px;
+      padding: 36px;
+      color: #fffaf2;
+      background: linear-gradient(135deg, rgba(24, 72, 93, 0.96), rgba(40, 99, 122, 0.92));
+      box-shadow: var(--shadow);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.12;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4vw, 3.4rem);
+    }
+
+    h2 {
+      font-size: 1.95rem;
+    }
+
+    h3 {
+      font-size: 1.28rem;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.82rem;
+      opacity: 0.86;
+      margin-bottom: 10px;
+    }
+
+    .lede {
+      max-width: 930px;
+      font-size: 1.07rem;
+    }
+
+    .callout {
+      margin-top: 20px;
+      padding: 14px 0 0 16px;
+      border-left: 6px solid rgba(255, 245, 232, 0.78);
+      max-width: 960px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .links a {
+      text-decoration: none;
+      color: #fffaf2;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 250, 242, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 250, 242, 0.12);
+      transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+    }
+
+    .links a:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 250, 242, 0.18);
+      border-color: rgba(255, 250, 242, 0.4);
+    }
+
+    .section {
+      margin-top: 26px;
+      border: 1px solid rgba(216, 204, 190, 0.92);
+      border-radius: 26px;
+      padding: 28px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .grid-2,
+    .grid-3 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      border-radius: 22px;
+      padding: 20px;
+      background: #fffdf8;
+      border: 1px solid rgba(216, 204, 190, 0.95);
+    }
+
+    .card.blue {
+      background: linear-gradient(180deg, #f5fbfd 0%, #dfeef3 100%);
+    }
+
+    .card.sand {
+      background: linear-gradient(180deg, #fffaf5 0%, #f5e5d8 100%);
+    }
+
+    .card.leaf {
+      background: linear-gradient(180deg, #f9fcfa 0%, #e3efe6 100%);
+    }
+
+    .card.lav {
+      background: linear-gradient(180deg, #fbfaff 0%, #ece7f3 100%);
+    }
+
+    .card.sage {
+      background: linear-gradient(180deg, #fbfcf9 0%, #e8f0e4 100%);
+    }
+
+    .viewer-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(320px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .toolbar button,
+    .slider-chip {
+      border: 1px solid rgba(24, 72, 93, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 252, 246, 0.92);
+      color: var(--blue);
+      box-shadow: 0 8px 20px rgba(35, 43, 52, 0.06);
+    }
+
+    .toolbar button {
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+
+    .toolbar button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(24, 72, 93, 0.28);
+      box-shadow: 0 10px 24px rgba(35, 43, 52, 0.12);
+    }
+
+    .slider-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+
+    .slider-chip input {
+      accent-color: var(--teal);
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(24, 72, 93, 0.08);
+      color: var(--blue);
+      font-size: 0.93rem;
+    }
+
+    .viewer-note {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .viewport {
+      position: relative;
+      min-height: 720px;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid rgba(216, 204, 190, 0.98);
+      background:
+        linear-gradient(0deg, rgba(24, 72, 93, 0.02), rgba(24, 72, 93, 0.02)),
+        radial-gradient(circle at top left, rgba(24, 72, 93, 0.08), transparent 34%),
+        linear-gradient(180deg, rgba(255, 252, 246, 0.98), rgba(244, 237, 227, 0.96));
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .viewport::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(24, 72, 93, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 72, 93, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.25));
+      pointer-events: none;
+    }
+
+    .canvas {
+      position: absolute;
+      inset: 0 auto auto 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .canvas svg {
+      display: block;
+      overflow: visible;
+    }
+
+    .detail-card {
+      position: sticky;
+      top: 20px;
+      background: var(--panel-strong);
+    }
+
+    .detail-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .detail-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(24, 72, 93, 0.08);
+      color: var(--blue);
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .detail-summary {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .detail-list {
+      margin: 0 0 18px 18px;
+      padding: 0;
+    }
+
+    .detail-list li + li {
+      margin-top: 8px;
+    }
+
+    .detail-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 252, 246, 0.92);
+      border: 1px solid rgba(24, 72, 93, 0.12);
+      color: var(--blue);
+      font-size: 0.9rem;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+    }
+
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      color: var(--blue);
+      font-size: 0.95rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .phase {
+      border-radius: 24px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 252, 247, 0.98), rgba(244, 237, 227, 0.9));
+      border: 1px solid rgba(216, 204, 190, 0.95);
+    }
+
+    .phase .eyebrow {
+      margin-bottom: 6px;
+      color: var(--blue);
+      opacity: 0.78;
+    }
+
+    .phase p {
+      margin-bottom: 10px;
+    }
+
+    .phase strong {
+      color: var(--blue);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 10px;
+    }
+
+    .filter-chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 72, 93, 0.16);
+      background: rgba(255, 252, 246, 0.92);
+      color: var(--blue);
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+
+    .filter-chip:hover {
+      transform: translateY(-1px);
+      border-color: rgba(24, 72, 93, 0.28);
+    }
+
+    .filter-chip.active {
+      background: linear-gradient(135deg, rgba(24, 72, 93, 0.95), rgba(31, 85, 104, 0.92));
+      color: #fffaf2;
+      border-color: transparent;
+    }
+
+    .practice-count {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .practice-card {
+      border-radius: 24px;
+      padding: 20px;
+      background: #fffdf8;
+      border: 1px solid rgba(216, 204, 190, 0.95);
+      border-top: 6px solid var(--blue);
+    }
+
+    .practice-card[data-focus="foundation"] {
+      border-top-color: #18485d;
+    }
+
+    .practice-card[data-focus="platform"] {
+      border-top-color: #497182;
+    }
+
+    .practice-card[data-focus="market-data"] {
+      border-top-color: #c98a52;
+    }
+
+    .practice-card[data-focus="execution"] {
+      border-top-color: #5f8a67;
+    }
+
+    .practice-card[data-focus="quant-infra"] {
+      border-top-color: #7d6b9e;
+    }
+
+    .practice-card[data-focus="time-recovery"] {
+      border-top-color: #9b7a4e;
+    }
+
+    .practice-card[data-focus="advanced"] {
+      border-top-color: #56704c;
+    }
+
+    .practice-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .practice-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .practice-card p {
+      margin-bottom: 12px;
+    }
+
+    .practice-block {
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .practice-block strong {
+      color: var(--blue);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(24, 72, 93, 0.08);
+      color: var(--blue);
+      font-size: 0.84rem;
+      border: 1px solid rgba(24, 72, 93, 0.08);
+    }
+
+    .tree-svg .connector {
+      fill: none;
+      stroke: rgba(58, 75, 89, 0.46);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tree-svg .node-rect {
+      stroke: rgba(32, 53, 68, 0.14);
+      stroke-width: 2;
+      filter: drop-shadow(0 12px 24px rgba(35, 43, 52, 0.1));
+      transition: transform 140ms ease, stroke 140ms ease;
+    }
+
+    .tree-svg .node-group {
+      cursor: pointer;
+    }
+
+    .tree-svg .node-group:hover .node-rect {
+      stroke: rgba(24, 72, 93, 0.28);
+    }
+
+    .tree-svg .node-selected .node-rect {
+      stroke: rgba(24, 72, 93, 0.58);
+      stroke-width: 3;
+    }
+
+    .tree-svg .node-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      fill: #173042;
+      text-anchor: middle;
+    }
+
+    .tree-svg .node-title.light {
+      fill: #fffaf2;
+    }
+
+    .tree-svg .node-caption {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      fill: #4f5e68;
+      text-anchor: middle;
+    }
+
+    .tree-svg .node-caption.light {
+      fill: rgba(255, 250, 242, 0.9);
+    }
+
+    .tree-svg .node-kicker {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      fill: #2a4e63;
+      text-anchor: middle;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .tree-svg .node-kicker.light {
+      fill: rgba(255, 250, 242, 0.85);
+    }
+
+    .tree-svg .toggle-badge {
+      fill: rgba(255, 253, 248, 0.94);
+      stroke: rgba(24, 72, 93, 0.24);
+      stroke-width: 1.8;
+    }
+
+    .tree-svg .toggle-text {
+      font-family: Consolas, "Courier New", monospace;
+      fill: #18485d;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      font-weight: 700;
+    }
+
+    .tone-root {
+      fill: #17485d;
+    }
+
+    .tone-trunk {
+      fill: #d9e6e8;
+    }
+
+    .tone-topic-blue {
+      fill: #dce8f1;
+    }
+
+    .tone-topic-sand {
+      fill: #f3e0d0;
+    }
+
+    .tone-topic-leaf {
+      fill: #dcece1;
+    }
+
+    .tone-topic-lav {
+      fill: #e8e2f1;
+    }
+
+    .tone-bridge {
+      fill: #1f5568;
+    }
+
+    .tone-branch-market {
+      fill: #f8e2d1;
+    }
+
+    .tone-branch-order {
+      fill: #dcece1;
+    }
+
+    .tone-branch-quant {
+      fill: #e4e0f0;
+    }
+
+    .tone-frontier {
+      fill: #e7efe2;
+    }
+
+    @media (max-width: 1100px) {
+      .viewer-shell,
+      .grid-2,
+      .grid-3,
+      .phase-grid,
+      .practice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 920px) {
+      main {
+        width: min(100% - 20px, 1240px);
+        margin-top: 18px;
+      }
+
+      header,
+      .section {
+        padding: 22px;
+        border-radius: 22px;
+      }
+
+      .viewport {
+        min-height: 560px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Reference Document</div>
+      <h1>Low-Latency Trading Systems Roadmap</h1>
+      <p class="lede">This version still aims at the exact systems you want to build: the ultra-low-level <span class="mono">C++</span> platforms used by <span class="mono">HFT</span> teams and quant-infrastructure teams for market data, order entry, risk, replay, simulation, and trading-data workflows.</p>
+      <div class="callout">
+        <p><strong>Verdict:</strong> the roadmap is solid for now. The trunk is correctly centered on predictable systems work, and the projects look like real trading infrastructure. The main upgrades I would add next are explicit time sync and timestamping, stronger recovery semantics, and an optional advanced frontier for kernel bypass and hardware-aware networking.</p>
+      </div>
+      <div class="links">
+        <a href="low-latency-trading-systems-roadmap.md">Open Markdown Version</a>
+        <a href="low-latency-trading-systems-flowchart.svg">Open Static SVG Snapshot</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="eyebrow">Interactive Tree</div>
+      <h2>Zoomable Roadmap</h2>
+      <p class="muted">Drag to pan, use the mouse wheel or buttons to zoom, and adjust <strong>Tree size</strong> to make the roadmap denser or roomier. Click a branch node to fold or unfold it.</p>
+      <div class="viewer-shell">
+        <div>
+          <div class="toolbar" aria-label="Tree controls">
+            <button type="button" data-action="zoom-out">Zoom out</button>
+            <button type="button" data-action="zoom-in">Zoom in</button>
+            <button type="button" data-action="fit">Fit view</button>
+            <button type="button" data-action="actual">Actual size</button>
+            <button type="button" data-action="expand">Expand all</button>
+            <button type="button" data-action="collapse">Collapse all</button>
+            <label class="slider-chip" for="treeSize">
+              Tree size
+              <input id="treeSize" type="range" min="85" max="140" value="100" step="5">
+              <span id="treeSizeValue">100%</span>
+            </label>
+            <span class="stat-chip">Zoom <strong id="zoomValue">100%</strong></span>
+          </div>
+          <div class="viewer-note">This makes the roadmap feel more like a map than a screenshot, which is a much better fit for something you will keep refining over time.</div>
+          <div class="viewport" id="treeViewport" aria-label="Interactive roadmap tree">
+            <div class="canvas" id="treeCanvas"></div>
+          </div>
+          <div class="legend" aria-label="Roadmap legend">
+            <span><i style="background:#17485d"></i> Goal and trunk</span>
+            <span><i style="background:#f8e2d1"></i> Market-data track</span>
+            <span><i style="background:#dcece1"></i> Execution track</span>
+            <span><i style="background:#e4e0f0"></i> Quant infra track</span>
+            <span><i style="background:#e7efe2"></i> Frontier additions</span>
+          </div>
+        </div>
+
+        <aside class="card detail-card" id="detailPanel" aria-live="polite">
+          <div class="detail-kicker" id="detailKicker">Role target</div>
+          <h3 id="detailTitle">Become a low-latency trading systems engineer</h3>
+          <p class="detail-summary" id="detailSummary">Build the kind of ultra-low-level systems that power market data, order entry, risk, replay, and quant workflows.</p>
+          <ul class="detail-list" id="detailList"></ul>
+          <div class="detail-footer">
+            <span id="detailChildren">Children: 3</span>
+            <span id="detailHint">Tip: click branch nodes to fold or unfold them.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Roadmap Read</div>
+      <h2>What Is Already Strong and What I Would Add</h2>
+      <div class="grid-2">
+        <article class="card leaf">
+          <h3>Why It Already Works</h3>
+          <ul>
+            <li>The trunk is correctly centered on <span class="mono">C++</span>, memory, kernel behavior, networking, and measurement before domain specialization.</li>
+            <li>The portfolio projects map well to what strong HFT and quant-infra systems engineers actually build.</li>
+            <li>The roadmap treats recovery, replay, observability, and tail latency as first-class concerns instead of afterthoughts.</li>
+            <li>The document correctly keeps HFT and quant infrastructure on the same foundation while letting the portfolio branch later.</li>
+          </ul>
+        </article>
+        <article class="card sand">
+          <h3>What I Would Add Soon</h3>
+          <ul>
+            <li><strong>Time sync and timestamping:</strong> <span class="mono">PTP</span>, clock discipline, invariant <span class="mono">TSC</span>, and NIC or PHC timestamping deserve explicit treatment.</li>
+            <li><strong>Recovery semantics:</strong> session resets, gap-fill behavior, warm restart, reconciliation, and persistent state are core trading-system realities.</li>
+            <li><strong>Advanced frontier track:</strong> keep <span class="mono">AF_XDP</span>, <span class="mono">DPDK</span>, busy polling, OpenOnload-style ideas, and FPGA basics as a later branch, not an early dependency.</li>
+            <li><strong>Start domain reading early:</strong> do not wait until Phase 4 to read exchange specs and protocol docs lightly in parallel with the trunk.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Study Sequence</div>
+      <h2>Suggested Phases</h2>
+      <div class="phase-grid">
+        <article class="phase">
+          <div class="eyebrow">Phase 0</div>
+          <h3>Linux and Measurement Baseline</h3>
+          <p><strong>Target:</strong> 1 to 2 weeks</p>
+          <p>Get frictionless with <span class="mono">clang++</span> or <span class="mono">g++</span>, <span class="mono">CMake</span>, <span class="mono">gdb</span>, <span class="mono">perf</span>, <span class="mono">strace</span>, <span class="mono">tcpdump</span>, Wireshark, and <span class="mono">ethtool</span>.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 1</div>
+          <h3><span class="mono">C++</span> Systems Foundations</h3>
+          <p><strong>Target:</strong> 4 to 8 weeks</p>
+          <p>Build an arena allocator, a compact binary parser, and a benchmark that contrasts contiguous data against pointer-heavy layout.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 2</div>
+          <h3>Hardware and Concurrency</h3>
+          <p><strong>Target:</strong> 4 to 8 weeks</p>
+          <p>Measure false sharing, implement an <span class="mono">SPSC</span> ring buffer, pin threads, and run <span class="mono">NUMA</span> or huge-page experiments.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 3</div>
+          <h3>Linux, Virtualization, and I/O</h3>
+          <p><strong>Target:</strong> 4 to 8 weeks</p>
+          <p>Study <span class="mono">mmap</span>, scheduler behavior, socket tuning, and the jitter tradeoffs between VMs, containers, and bare metal.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 4</div>
+          <h3>Trading Protocols and Market Data</h3>
+          <p><strong>Target:</strong> 4 to 8 weeks</p>
+          <p>Parse exchange-style binary feeds, reconstruct order books, handle <span class="mono">UDP</span> multicast gaps, and start treating packet flows as market events.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 5+</div>
+          <h3>Execution and Quant Infrastructure</h3>
+          <p><strong>Target:</strong> 8 to 12 weeks, then ongoing</p>
+          <p>Build the feed handler, order gateway, pre-trade risk engine, replay stack, and analytics or research-serving backend that sit around real execution paths.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Path Fit</div>
+      <h2>How the Pieces Fit Together</h2>
+      <div class="phase-grid">
+        <article class="phase">
+          <div class="eyebrow">Phase 0</div>
+          <h3>Remove Tool Friction First</h3>
+          <p>If building, debugging, profiling, and packet inspection feel awkward, you will avoid the exact habits this field requires.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 1</div>
+          <h3>Learn the Local Cost Model</h3>
+          <p>This is where source code starts turning into a performance model: allocations, copies, layout, and branches stop being vague.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 2</div>
+          <h3>Make That Model Survive Contention</h3>
+          <p>Now the same code has to survive multiple cores, queues, cache lines, and tail-latency pressure instead of a clean single-threaded benchmark.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 3</div>
+          <h3>Expose the Kernel and I/O Path</h3>
+          <p>At this point you can finally explain how the scheduler, sockets, syscalls, memory mapping, and virtualization change the hot path.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 4</div>
+          <h3>Connect Bytes to Market Meaning</h3>
+          <p>Packets stop being generic traffic and become books, sequences, sessions, gaps, fills, rejects, and replay semantics.</p>
+        </article>
+        <article class="phase">
+          <div class="eyebrow">Phase 5+</div>
+          <h3>Close the Trading Loop</h3>
+          <p>Execution, risk, recovery, replay, analytics, and research-serving systems now fit together as one coherent trading plant rather than isolated projects.</p>
+        </article>
+      </div>
+      <p class="muted">Parallel side threads to start early: read exchange docs lightly from week 1, begin timestamping and clock-discipline thinking as soon as measurement work becomes real, and leave kernel bypass or FPGA-heavy topics until after you can explain the kernel path clearly.</p>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Practice Map</div>
+      <h2>Real Problems Tagged to the Roadmap</h2>
+      <p class="muted">This is the bridge between studying and building. Each card names a real low-latency systems problem, the smallest practice slice worth building now, the later integrated project it grows into, and the roadmap tags it exercises.</p>
+      <div class="filter-row" id="practiceFilters" aria-label="Practice map filters">
+        <button type="button" class="filter-chip active" data-filter="all">All problems</button>
+        <button type="button" class="filter-chip" data-filter="foundation">Foundation</button>
+        <button type="button" class="filter-chip" data-filter="platform">Platform</button>
+        <button type="button" class="filter-chip" data-filter="market-data">Market data</button>
+        <button type="button" class="filter-chip" data-filter="execution">Execution</button>
+        <button type="button" class="filter-chip" data-filter="quant-infra">Quant infra</button>
+        <button type="button" class="filter-chip" data-filter="time-recovery">Time and recovery</button>
+        <button type="button" class="filter-chip" data-filter="advanced">Advanced</button>
+      </div>
+      <div class="practice-count" id="practiceCount">Showing mapped problems</div>
+      <div class="practice-grid" id="practiceGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Capstone Projects That Still Map Well to the Target Role</h2>
+      <div class="grid-2">
+        <article class="card">
+          <ul>
+            <li>Market-data packet lab with capture, decode, sequence annotation, and latency or loss explanation.</li>
+            <li><span class="mono">UDP</span> multicast feed handler with sequence tracking, gap detection, replay hooks, and normalization.</li>
+            <li>Order-book reconstruction engine with snapshot plus incremental replay validation.</li>
+            <li>Order-entry gateway with session state, acks, rejects, fills, and safety controls.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <ul>
+            <li>Pre-trade risk engine for notional, rate, and duplicate-order checks with bounded latency.</li>
+            <li>Latency and jitter lab for CPU pinning, batching, buffers, offloads, and virtualization effects.</li>
+            <li>Historical capture and replay system for normalized market data.</li>
+            <li>Execution analytics or research-serving backend for timestamps, fills, and slippage workflows.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="eyebrow">Reading Stack</div>
+      <h2>What to Read</h2>
+      <div class="grid-2">
+        <article class="card blue">
+          <h3>Core Systems</h3>
+          <ul>
+            <li>Anthony Williams, <em>C++ Concurrency in Action</em></li>
+            <li>Michael Kerrisk, <em>The Linux Programming Interface</em></li>
+            <li>Brendan Gregg, <em>Systems Performance</em></li>
+            <li>W. Richard Stevens, <em>TCP/IP Illustrated, Volume 1</em></li>
+            <li>W. Richard Stevens, <em>UNIX Network Programming, Volume 1</em></li>
+            <li>Bryant and O'Hallaron, <em>Computer Systems: A Programmer's Perspective</em></li>
+          </ul>
+        </article>
+        <article class="card lav">
+          <h3>Trading Domain</h3>
+          <ul>
+            <li>Larry Harris, <em>Trading and Exchanges</em></li>
+            <li>Exchange market-data and order-entry technical specifications</li>
+            <li><span class="mono">FIX</span> documentation</li>
+            <li>Binary protocol docs such as <span class="mono">ITCH</span>-style and <span class="mono">OUCH</span>-style specifications</li>
+            <li><span class="mono">PTP</span>, hardware clock, and timestamping documentation once you reach measurement-heavy phases</li>
+          </ul>
+          <p class="muted">Learn the kernel path first. Reach for kernel-bypass frameworks later if your path actually needs them.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const roadmap = {
+      id: "goal",
+      kicker: "Role target",
+      title: ["Become a low-latency", "trading systems engineer"],
+      summary: "Build the kind of ultra-low-level systems that power market data, order entry, risk, replay, and quant workflows.",
+      detail: [
+        "The document is aiming at the right role: strong low-level engineering with a finance-specific portfolio.",
+        "What matters most is predictable performance, correctness, recovery behavior, and the ability to explain where latency really goes.",
+        "Treat HFT and quant infrastructure as two applications of one strong systems trunk."
+      ],
+      tone: "root",
+      kind: "root",
+      children: [
+        {
+          id: "trunk",
+          kicker: "Shared trunk",
+          title: ["Build the shared", "systems trunk"],
+          summary: "This is the portable foundation that makes the roadmap valid for both HFT and quant infrastructure work.",
+          detail: [
+            "You are correctly putting systems fundamentals before finance-specific specialization.",
+            "This is what keeps the roadmap from becoming a pile of disconnected buzzwords.",
+            "If this trunk becomes real, the later domain branches get much easier."
+          ],
+          tone: "trunk",
+          kind: "group",
+          children: [
+            {
+              id: "cpp",
+              kicker: "Core topic",
+              title: ["C++ for predictable", "systems"],
+              summary: "Ownership, allocation strategy, layout-aware design, templates, and compiler cost.",
+              detail: [
+                "You want to read hot paths and predict copies, allocations, branches, and cache behavior from source.",
+                "A compact binary parser and custom allocator are good project choices here.",
+                "This belongs near the front of the roadmap."
+              ],
+              tone: "topic-blue",
+              kind: "topic"
+            },
+            {
+              id: "memory",
+              kicker: "Core topic",
+              title: ["CPU, cache,", "and memory"],
+              summary: "False sharing, coherence, branch prediction, TLB behavior, huge pages, and NUMA.",
+              detail: [
+                "This is the difference between writing fast code and understanding why it is fast or unstable.",
+                "Tail latency often gets worse when the memory story is misunderstood.",
+                "Your focus here is right for ultra-low-latency engineering."
+              ],
+              tone: "topic-sand",
+              kind: "topic"
+            },
+            {
+              id: "concurrency",
+              kicker: "Core topic",
+              title: ["Concurrency and", "tail latency"],
+              summary: "Atomics, queues, thread affinity, backpressure, bounded pipelines, and scheduler effects.",
+              detail: [
+                "This part should teach when a mutex is fine, when it is not, and when lock-free complexity is actually worth it.",
+                "Affinity-aware experiments and queue benchmarks are the right shape for this phase.",
+                "You are aiming at determinism, not just throughput."
+              ],
+              tone: "topic-leaf",
+              kind: "topic"
+            },
+            {
+              id: "linux",
+              kicker: "Core topic",
+              title: ["Linux, kernel,", "and virtualization"],
+              summary: "Scheduler behavior, futex, mmap, page faults, containers, KVM, virtio, and SR-IOV.",
+              detail: [
+                "This is where many latency issues stop being C++ issues and start being platform issues.",
+                "Comparing VMs, containers, and bare metal is especially useful for learning jitter tradeoffs.",
+                "You correctly treat the OS path as part of performance engineering."
+              ],
+              tone: "topic-lav",
+              kind: "topic"
+            },
+            {
+              id: "networking",
+              kicker: "Core topic",
+              title: ["Networking and", "I/O path"],
+              summary: "TCP, UDP, multicast, epoll, io_uring, socket tuning, and NIC queue behavior.",
+              detail: [
+                "Following a packet from NIC to userspace is one of the highest-value skills in this field.",
+                "The roadmap sensibly keeps kernel-path networking before advanced bypass techniques.",
+                "This track becomes even stronger when paired with explicit timestamping and clock work."
+              ],
+              tone: "topic-blue",
+              kind: "topic"
+            },
+            {
+              id: "measurement",
+              kicker: "Core topic",
+              title: ["Measurement,", "reliability, and market context"],
+              summary: "perf, tracing, p99.9, replay, protocol literacy, and operational controls.",
+              detail: [
+                "This is one of the strongest parts of the roadmap because it ties speed to correctness and recoverability.",
+                "Keep leaning hard on histograms, replay, and fault handling instead of average latency alone.",
+                "Microstructure and protocol literacy should start early enough to keep the systems work grounded."
+              ],
+              tone: "topic-sand",
+              kind: "topic"
+            }
+          ]
+        },
+        {
+          id: "tracks",
+          kicker: "Application layer",
+          title: ["Apply the trunk to", "trading systems"],
+          summary: "Now the roadmap starts looking like actual market infrastructure instead of generic systems study.",
+          detail: [
+            "This is where the roadmap gets especially strong because the projects stop being abstract.",
+            "The three branches make sense: market data, execution, and quant infrastructure.",
+            "Bounded latency, recovery, and observability should remain the shared design rules."
+          ],
+          tone: "bridge",
+          kind: "group",
+          children: [
+            {
+              id: "market-track",
+              kicker: "Domain branch",
+              title: ["Market-data", "systems"],
+              summary: "UDP multicast feed handlers, normalization, gap detection, and order-book reconstruction.",
+              detail: [
+                "This is exactly the kind of branch that makes the roadmap feel finance-native.",
+                "It teaches sequence handling, replay logic, packet loss awareness, and market-state correctness.",
+                "Your feed-handler and order-book projects belong here."
+              ],
+              tone: "branch-market",
+              kind: "branch",
+              children: [
+                {
+                  id: "feed-handler",
+                  kicker: "Project",
+                  title: ["Feed handler"],
+                  summary: "Sequence tracking, gap detection, replay hooks, and normalization into internal events.",
+                  detail: [
+                    "This is one of the best flagship projects for the target role.",
+                    "Make correctness under replay and drop scenarios part of the project definition.",
+                    "A small latency harness around it makes the result much more compelling."
+                  ],
+                  tone: "branch-market",
+                  kind: "project"
+                },
+                {
+                  id: "book-rebuild",
+                  kicker: "Project",
+                  title: ["Order-book", "reconstruction"],
+                  summary: "Snapshot plus incremental replay validation with market-state consistency checks.",
+                  detail: [
+                    "This proves you understand both system mechanics and the financial meaning of the data.",
+                    "It is a very useful bridge between protocol parsing and execution logic.",
+                    "You want deterministic validation, not just a parser that seems to work."
+                  ],
+                  tone: "branch-market",
+                  kind: "project"
+                }
+              ]
+            },
+            {
+              id: "execution-track",
+              kicker: "Domain branch",
+              title: ["Order entry and", "execution systems"],
+              summary: "Gateways, session management, risk checks, kill switches, and deterministic hot paths.",
+              detail: [
+                "This branch is right where real trading-system safety meets low-latency constraints.",
+                "It should stay focused on bounded checks, failure modes, and session correctness.",
+                "An order gateway plus risk engine is a very good pairing."
+              ],
+              tone: "branch-order",
+              kind: "branch",
+              children: [
+                {
+                  id: "gateway",
+                  kicker: "Project",
+                  title: ["Order gateway"],
+                  summary: "Acks, rejects, fills, session state, retries, and safety controls.",
+                  detail: [
+                    "This is where your protocol handling becomes state-machine engineering.",
+                    "Show how you reason about rejects, disconnects, session resets, and kill paths.",
+                    "Failure-mode explanation matters almost as much as raw latency here."
+                  ],
+                  tone: "branch-order",
+                  kind: "project"
+                },
+                {
+                  id: "risk-engine",
+                  kicker: "Project",
+                  title: ["Pre-trade risk", "engine"],
+                  summary: "Bounded notional, rate, and duplicate-order checks with low and predictable latency.",
+                  detail: [
+                    "This project is useful because it forces you to optimize without ignoring correctness.",
+                    "It also makes the portfolio look more realistic to trading-infrastructure teams.",
+                    "Keep the hot path explicit and the controls easy to explain."
+                  ],
+                  tone: "branch-order",
+                  kind: "project"
+                }
+              ]
+            },
+            {
+              id: "quant-track",
+              kicker: "Domain branch",
+              title: ["Quant infrastructure", "systems"],
+              summary: "Historical data plants, replay, simulation, execution analytics, and research-serving systems.",
+              detail: [
+                "This branch keeps the roadmap from being too narrow or only execution-centric.",
+                "It is the right place for replay, archival, observability, and analytics systems that strategies depend on.",
+                "This is also where you can show stronger data-system judgment."
+              ],
+              tone: "branch-quant",
+              kind: "branch",
+              children: [
+                {
+                  id: "replay",
+                  kicker: "Project",
+                  title: ["Replay and", "simulation"],
+                  summary: "Historical capture, deterministic replay, timestamps, and execution analytics flows.",
+                  detail: [
+                    "Replay is one of the most useful proof points in this entire roadmap.",
+                    "It connects market data, correctness, post-trade reasoning, and system testing.",
+                    "A good replay engine also makes later experiments much easier."
+                  ],
+                  tone: "branch-quant",
+                  kind: "project"
+                },
+                {
+                  id: "data-plant",
+                  kicker: "Project",
+                  title: ["Historical data", "plant"],
+                  summary: "Normalized storage, replayable data, and research or production reuse.",
+                  detail: [
+                    "This project makes the quant-infra branch feel concrete instead of hand-wavy.",
+                    "Think about schema evolution, storage layout, and serving semantics as you build it.",
+                    "It is a strong complement to the more latency-sensitive pieces."
+                  ],
+                  tone: "branch-quant",
+                  kind: "project"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "frontier",
+          kicker: "Recommended additions",
+          title: ["Add these later", "to strengthen it"],
+          summary: "These are the main gaps I would close next, but they should stay later than the main trunk.",
+          detail: [
+            "These are not reasons to reject the roadmap. They are the highest-value additions once the base is moving.",
+            "The important thing is to add them in the right order, not to stuff everything into the opening phases.",
+            "This branch is intentionally framed as later so the roadmap stays practical."
+          ],
+          tone: "frontier",
+          kind: "group",
+          children: [
+            {
+              id: "time-sync",
+              kicker: "Addition",
+              title: ["Time sync and", "timestamping"],
+              summary: "PTP, PHC, hardware timestamping, invariant TSC, and clean event-time reasoning.",
+              detail: [
+                "In low-latency systems, timing accuracy is not a detail. It is part of the engineering model.",
+                "You want to understand local clocks, cross-host sync, and where timestamps are actually captured.",
+                "This deserves explicit status in the roadmap."
+              ],
+              tone: "frontier",
+              kind: "topic"
+            },
+            {
+              id: "recovery",
+              kicker: "Addition",
+              title: ["Recovery and", "session semantics"],
+              summary: "Warm restart, gap fill, session resets, reconciliation, and persistent state.",
+              detail: [
+                "Real trading systems spend a lot of their complexity budget on recovery logic and state correctness.",
+                "This is especially important if you want the portfolio to look believable to production teams.",
+                "It pairs naturally with the feed-handler and gateway projects."
+              ],
+              tone: "frontier",
+              kind: "topic"
+            },
+            {
+              id: "advanced-net",
+              kicker: "Addition",
+              title: ["Advanced networking", "frontier"],
+              summary: "AF_XDP, DPDK, busy polling, bypass techniques, and FPGA awareness after the kernel path.",
+              detail: [
+                "This belongs later, not because it is unimportant, but because it is easy to learn it in the wrong order.",
+                "The best version of this branch is optional and evidence-driven.",
+                "If your systems need it, you will have the baseline to evaluate it honestly."
+              ],
+              tone: "frontier",
+              kind: "topic"
+            }
+          ]
+        }
+      ]
+    };
+
+    const practiceMap = [
+      {
+        title: "Zero-allocation wire decode",
+        focus: "foundation",
+        phase: "Phase 1-2",
+        problem: "Feed handlers and gateways cannot afford unpredictable parse cost or heap churn on every message.",
+        practice: "Parse mock ITCH-style or OUCH-style binary messages into preallocated structs and benchmark allocations, copies, and branch-heavy variants.",
+        fullProject: "Binary market-data parser or order-entry protocol adapter.",
+        tags: ["C++", "Market structure/protocols", "Measurement/reliability"]
+      },
+      {
+        title: "Cache-friendly event containers",
+        focus: "foundation",
+        phase: "Phase 1-2",
+        problem: "Hot-path state often becomes unstable because layout and pointer chasing destroy locality.",
+        practice: "Compare flat contiguous event storage against pointer-heavy structures while measuring throughput and p99 behavior.",
+        fullProject: "Normalized event container for feed handling, books, or gateway state.",
+        tags: ["C++", "CPU/cache/memory", "Measurement/reliability"]
+      },
+      {
+        title: "Bounded cross-thread handoff",
+        focus: "platform",
+        phase: "Phase 2-3",
+        problem: "A fast stage is useless if handoff between threads creates jitter, contention, or unbounded queue growth.",
+        practice: "Implement a pinned SPSC queue, then measure behavior under bursty producer and consumer loads with explicit overload rules.",
+        fullProject: "Feed-processing or gateway pipeline between ingress, decode, and downstream stages.",
+        tags: ["Concurrency", "CPU/cache/memory", "Measurement/reliability"]
+      },
+      {
+        title: "Scheduler and socket jitter triage",
+        focus: "platform",
+        phase: "Phase 3-4",
+        problem: "Real latency regressions often come from socket settings, scheduler movement, offloads, or platform configuration rather than code changes.",
+        practice: "Run the same message path under different socket buffers, affinity settings, offloads, and VM or container placement while tracking p50 through p99.9.",
+        fullProject: "Latency and jitter lab used to validate deployment and tuning choices.",
+        tags: ["Linux/virtualization", "Networking/I/O", "Measurement/reliability"]
+      },
+      {
+        title: "Multicast gap detection and replay hook",
+        focus: "market-data",
+        phase: "Phase 4-5",
+        problem: "Market-data feeds lose packets, arrive out of order, or require replay logic to restore continuity.",
+        practice: "Build a UDP listener that tracks sequence numbers, detects gaps, and calls a simulated replay or recovery hook.",
+        fullProject: "Production-style multicast feed handler with gap detection and recovery path.",
+        tags: ["Networking/I/O", "Market structure/protocols", "Recovery/session semantics"]
+      },
+      {
+        title: "Order-book reconstruction correctness",
+        focus: "market-data",
+        phase: "Phase 4-5",
+        problem: "Trading systems need book state that remains correct across snapshots, increments, and replay instead of only parsing bytes successfully.",
+        practice: "Reconstruct a small order book from snapshot plus incremental events and add deterministic replay validation checks.",
+        fullProject: "Order-book engine for market-data systems, analytics, or simulation.",
+        tags: ["Market structure/protocols", "C++", "Measurement/reliability"]
+      },
+      {
+        title: "Feed normalization pipeline",
+        focus: "market-data",
+        phase: "Phase 4-5",
+        problem: "Real systems often need one internal event model even when exchanges expose different binary layouts and semantics.",
+        practice: "Normalize two mock feed formats into one internal event schema without per-message allocation and with explicit loss or gap metadata.",
+        fullProject: "Exchange-agnostic normalized feed plant or internal event bus.",
+        tags: ["C++", "Concurrency", "Market structure/protocols", "Quant infra/data systems"]
+      },
+      {
+        title: "Ingress timestamp integrity",
+        focus: "time-recovery",
+        phase: "Phase 3-5",
+        problem: "Latency analysis falls apart if timestamps are captured in inconsistent places or drift across hosts and stages.",
+        practice: "Record timestamps at ingress, queue entry, handler start, and downstream publish points; then explain what each clock actually means.",
+        fullProject: "End-to-end latency harness with defensible event-time and processing-time measurements.",
+        tags: ["Time sync/timestamping", "Linux/virtualization", "Measurement/reliability"]
+      },
+      {
+        title: "Order gateway session state machine",
+        focus: "execution",
+        phase: "Phase 5",
+        problem: "Order-entry systems are really state machines for sessions, acks, rejects, fills, disconnects, and sequence expectations.",
+        practice: "Simulate an exchange session with login, order send, ack, reject, fill, disconnect, and reset paths.",
+        fullProject: "Order-entry gateway with realistic session handling and operational controls.",
+        tags: ["Market structure/protocols", "Networking/I/O", "Recovery/session semantics", "C++"]
+      },
+      {
+        title: "Pre-trade risk hot path",
+        focus: "execution",
+        phase: "Phase 5",
+        problem: "Risk checks must stay bounded and predictable instead of becoming a correctness tax that wrecks the fast path.",
+        practice: "Implement notional, rate, and duplicate-order checks over preallocated state and benchmark steady and bursty conditions.",
+        fullProject: "Inline pre-trade risk engine beside a gateway or order router.",
+        tags: ["C++", "CPU/cache/memory", "Concurrency", "Measurement/reliability"]
+      },
+      {
+        title: "Kill switch and control plane",
+        focus: "execution",
+        phase: "Phase 5",
+        problem: "Production trading systems need clear, fast, and auditable ways to stop sending risk while preserving state awareness.",
+        practice: "Add an administrative control path that blocks new orders, exposes state, and drains in-flight activity deterministically.",
+        fullProject: "Operational control plane for gateway plus risk services.",
+        tags: ["Recovery/session semantics", "Market structure/protocols", "Concurrency", "Measurement/reliability"]
+      },
+      {
+        title: "Warm restart and reconciliation",
+        focus: "time-recovery",
+        phase: "Phase 5-6",
+        problem: "Restarting a process without a coherent recovery model can leave books, sessions, and downstream state inconsistent.",
+        practice: "Persist compact session or book state, kill the process, restore it, and reconcile replayed events against the recovered state.",
+        fullProject: "Restart-safe feed handler, gateway, or control service.",
+        tags: ["Recovery/session semantics", "Linux/virtualization", "Market structure/protocols"]
+      },
+      {
+        title: "Historical capture and replayable storage",
+        focus: "quant-infra",
+        phase: "Phase 6",
+        problem: "Strategies, simulation, and post-trade analysis need market data stored in a format that is efficient and replay-safe rather than only archived.",
+        practice: "Build an append-only normalized writer plus a tiny index that can read back ranges deterministically.",
+        fullProject: "Historical data plant for capture, storage, and replay.",
+        tags: ["Quant infra/data systems", "Linux/virtualization", "C++", "Market structure/protocols"]
+      },
+      {
+        title: "Deterministic replay engine",
+        focus: "quant-infra",
+        phase: "Phase 6",
+        problem: "Replay and simulation are core infrastructure for debugging, research, and validating behavior under historical conditions.",
+        practice: "Replay captured events at original speed, faster-than-real-time, and step mode while preserving event order and explicit timestamps.",
+        fullProject: "Replay or simulation engine for market-data and execution stacks.",
+        tags: ["Quant infra/data systems", "Time sync/timestamping", "Measurement/reliability", "Market structure/protocols"]
+      },
+      {
+        title: "Execution analytics timeline",
+        focus: "quant-infra",
+        phase: "Phase 6",
+        problem: "Teams need to explain slippage, reaction time, and path latency across market events, decisions, orders, and fills.",
+        practice: "Join market events, order timestamps, acknowledgements, and fills into a per-order timeline with simple latency buckets.",
+        fullProject: "Execution analytics or research-serving backend.",
+        tags: ["Quant infra/data systems", "Time sync/timestamping", "Measurement/reliability", "Market structure/protocols"]
+      },
+      {
+        title: "Kernel-bypass comparison lab",
+        focus: "advanced",
+        phase: "Late frontier",
+        problem: "Some systems do need lower overhead paths, but it is easy to reach for bypass before understanding what the kernel path is already doing.",
+        practice: "Compare a kernel socket path against one advanced path in a controlled lab and explain where the improvement appears and what complexity it adds.",
+        fullProject: "Optional AF_XDP, DPDK, or similar frontier experiment informed by evidence instead of hype.",
+        tags: ["Advanced networking", "Networking/I/O", "Linux/virtualization", "Measurement/reliability"]
+      }
+    ];
+
+    const focusLabels = {
+      all: "All problems",
+      foundation: "Foundation",
+      platform: "Platform",
+      "market-data": "Market data",
+      execution: "Execution",
+      "quant-infra": "Quant infra",
+      "time-recovery": "Time and recovery",
+      advanced: "Advanced"
+    };
+
+    const viewport = document.getElementById("treeViewport");
+    const canvas = document.getElementById("treeCanvas");
+    const zoomValue = document.getElementById("zoomValue");
+    const treeSize = document.getElementById("treeSize");
+    const treeSizeValue = document.getElementById("treeSizeValue");
+
+    const detailKicker = document.getElementById("detailKicker");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailSummary = document.getElementById("detailSummary");
+    const detailList = document.getElementById("detailList");
+    const detailChildren = document.getElementById("detailChildren");
+    const detailHint = document.getElementById("detailHint");
+    const practiceGrid = document.getElementById("practiceGrid");
+    const practiceCount = document.getElementById("practiceCount");
+    const practiceFilters = document.getElementById("practiceFilters");
+
+    const nodeIndex = new Map();
+
+    function indexNodes(node) {
+      nodeIndex.set(node.id, node);
+      (node.children || []).forEach(indexNodes);
+    }
+
+    indexNodes(roadmap);
+
+    const state = {
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      size: 1,
+      selectedId: roadmap.id,
+      collapsed: new Set()
+    };
+    let activePracticeFilter = "all";
+
+    const dragState = {
+      active: false,
+      pointerId: null,
+      startX: 0,
+      startY: 0,
+      originX: 0,
+      originY: 0,
+      moved: false
+    };
+
+    let stage = { width: 1400, height: 1000 };
+
+    function metrics() {
+      const size = state.size;
+      return {
+        size,
+        paddingX: 72 * size,
+        paddingY: 56 * size,
+        depthGap: 170 * size,
+        siblingGap: 34 * size,
+        branchGap: 38 * size,
+        titleFont: 17 * size,
+        captionFont: 12.5 * size,
+        kickerFont: 10 * size,
+        toggleSize: 22 * size,
+        corner: 22 * size
+      };
+    }
+
+    function wrapText(text, limit, maxLines) {
+      if (!text) {
+        return [];
+      }
+
+      const words = text.split(/\s+/);
+      const lines = [];
+      let current = "";
+      let truncated = false;
+
+      words.forEach((word) => {
+        if (truncated) {
+          return;
+        }
+
+        const candidate = current ? current + " " + word : word;
+        if (candidate.length <= limit || !current) {
+          current = candidate;
+          return;
+        }
+
+        lines.push(current);
+        current = word;
+
+        if (lines.length === maxLines) {
+          truncated = true;
+        }
+      });
+
+      if (!truncated && current) {
+        lines.push(current);
+      }
+
+      if (lines.length > maxLines) {
+        lines.length = maxLines;
+      }
+
+      if (truncated && lines.length) {
+        const lastLine = lines[lines.length - 1];
+        lines[lines.length - 1] = lastLine.endsWith("...") ? lastLine : lastLine + "...";
+      }
+
+      return lines;
+    }
+
+    function boxFor(node, m) {
+      const widthMap = {
+        root: 460,
+        group: 320,
+        branch: 300,
+        topic: 250,
+        project: 250
+      };
+
+      const width = (widthMap[node.kind] || 250) * m.size;
+      const summaryLines = wrapText(node.summary, Math.max(18, Math.floor(width / (7.8 * m.size))), 2);
+      const lineCount = (node.title ? node.title.length : 0) + summaryLines.length + (node.kicker ? 1 : 0);
+      const baseHeight = node.kind === "root" ? 132 : node.kind === "group" ? 112 : 108;
+      const extraHeight = Math.max(0, lineCount - 4) * 18;
+      return {
+        width,
+        height: (baseHeight + extraHeight) * m.size,
+        summaryLines
+      };
+    }
+
+    function visibleChildren(node) {
+      return state.collapsed.has(node.id) ? [] : (node.children || []);
+    }
+
+    function measureTree(node, m) {
+      const box = boxFor(node, m);
+      const children = visibleChildren(node).map((child) => measureTree(child, m));
+      const childrenWidth = children.length
+        ? children.reduce((total, child) => total + child.subtreeWidth, 0) + m.siblingGap * (children.length - 1)
+        : 0;
+      return {
+        node,
+        box,
+        children,
+        subtreeWidth: Math.max(box.width, childrenWidth)
+      };
+    }
+
+    function assignPositions(layout, left, depth, m) {
+      const box = layout.box;
+      const totalChildrenWidth = layout.children.length
+        ? layout.children.reduce((total, child) => total + child.subtreeWidth, 0) + m.siblingGap * (layout.children.length - 1)
+        : 0;
+      const y = m.paddingY + depth * m.depthGap;
+
+      if (layout.children.length) {
+        let cursor = left + (layout.subtreeWidth - totalChildrenWidth) / 2;
+        layout.children.forEach((child) => {
+          assignPositions(child, cursor, depth + 1, m);
+          cursor += child.subtreeWidth + m.siblingGap;
+        });
+
+        const first = layout.children[0];
+        const last = layout.children[layout.children.length - 1];
+        const childrenCenter = (first.x + first.box.width / 2 + last.x + last.box.width / 2) / 2;
+        const preferredLeft = childrenCenter - box.width / 2;
+        layout.x = Math.max(left, Math.min(preferredLeft, left + layout.subtreeWidth - box.width));
+      } else {
+        layout.x = left + (layout.subtreeWidth - box.width) / 2;
+      }
+
+      layout.y = y;
+    }
+
+    function collectLayouts(layout, list = []) {
+      list.push(layout);
+      layout.children.forEach((child) => collectLayouts(child, list));
+      return list;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPracticeMap() {
+      const visible = activePracticeFilter === "all"
+        ? practiceMap
+        : practiceMap.filter((entry) => entry.focus === activePracticeFilter);
+
+      practiceCount.textContent = activePracticeFilter === "all"
+        ? "Showing " + visible.length + " mapped problems."
+        : "Showing " + visible.length + " mapped problems in " + focusLabels[activePracticeFilter] + ".";
+      practiceGrid.innerHTML = visible.map((entry) => {
+        return [
+          "<article class=\"practice-card\" data-focus=\"" + escapeHtml(entry.focus) + "\">",
+          "<div class=\"practice-meta\">",
+          "<span>" + escapeHtml(focusLabels[entry.focus]) + "</span>",
+          "<span>" + escapeHtml(entry.phase) + "</span>",
+          "</div>",
+          "<h3>" + escapeHtml(entry.title) + "</h3>",
+          "<p>" + escapeHtml(entry.problem) + "</p>",
+          "<div class=\"practice-block\"><strong>Small practice slice:</strong> " + escapeHtml(entry.practice) + "</div>",
+          "<div class=\"practice-block\"><strong>Later integrated project:</strong> " + escapeHtml(entry.fullProject) + "</div>",
+          "<div class=\"tag-row\">" + entry.tags.map((tag) => "<span class=\"tag\">" + escapeHtml(tag) + "</span>").join("") + "</div>",
+          "</article>"
+        ].join("");
+      }).join("");
+    }
+
+    function nodeToneClass(node) {
+      return "tone-" + node.tone;
+    }
+
+    function renderTextLines(lines, x, startY, lineHeight, klass, fontSize) {
+      if (!lines || !lines.length) {
+        return "";
+      }
+
+      return [
+        "<text class=\"" + klass + "\" x=\"" + x + "\" y=\"" + startY + "\" font-size=\"" + fontSize + "\">",
+        lines.map((line, index) => {
+          const dy = index === 0 ? 0 : lineHeight;
+          return "<tspan x=\"" + x + "\" dy=\"" + dy + "\">" + escapeHtml(line) + "</tspan>";
+        }).join(""),
+        "</text>"
+      ].join("");
+    }
+
+    function renderNode(layout, m) {
+      const node = layout.node;
+      const box = layout.box;
+      const summaryLines = box.summaryLines || [node.summary];
+      const centerX = layout.x + box.width / 2;
+      const light = node.tone === "root" || node.tone === "bridge";
+      const selected = state.selectedId === node.id ? " node-selected" : "";
+      const childCount = (node.children || []).length;
+      const collapsed = state.collapsed.has(node.id);
+      const hasChildren = childCount > 0;
+      const kickerY = layout.y + 26 * m.size;
+      const titleY = layout.y + 54 * m.size;
+      const captionY = titleY + (node.title.length - 1) * (22 * m.size) + 28 * m.size;
+
+      return [
+        "<g class=\"node-group" + selected + "\" data-node-id=\"" + escapeHtml(node.id) + "\">",
+        "<rect class=\"node-rect " + nodeToneClass(node) + "\" x=\"" + layout.x + "\" y=\"" + layout.y + "\" width=\"" + box.width + "\" height=\"" + box.height + "\" rx=\"" + (22 * m.size) + "\" ry=\"" + (22 * m.size) + "\"></rect>",
+        renderTextLines([node.kicker], centerX, kickerY, 0, "node-kicker" + (light ? " light" : ""), m.kickerFont),
+        renderTextLines(node.title, centerX, titleY, 22 * m.size, "node-title" + (light ? " light" : ""), m.titleFont),
+        renderTextLines(summaryLines, centerX, captionY, 18 * m.size, "node-caption" + (light ? " light" : ""), m.captionFont),
+        hasChildren
+          ? [
+              "<circle class=\"toggle-badge\" cx=\"" + (layout.x + box.width - 18 * m.size) + "\" cy=\"" + (layout.y + 18 * m.size) + "\" r=\"" + (m.toggleSize / 2) + "\"></circle>",
+              "<text class=\"toggle-text\" x=\"" + (layout.x + box.width - 18 * m.size) + "\" y=\"" + (layout.y + 19 * m.size) + "\" font-size=\"" + (13 * m.size) + "\">" + (collapsed ? "+" : "-") + "</text>"
+            ].join("")
+          : "",
+        "</g>"
+      ].join("");
+    }
+
+    function renderConnector(parent, child) {
+      const startX = parent.x + parent.box.width / 2;
+      const startY = parent.y + parent.box.height;
+      const endX = child.x + child.box.width / 2;
+      const endY = child.y;
+      const midY = startY + (endY - startY) / 2;
+      return "<path class=\"connector\" d=\"M " + startX + " " + startY + " C " + startX + " " + midY + ", " + endX + " " + midY + ", " + endX + " " + endY + "\"></path>";
+    }
+
+    function updateCanvasTransform() {
+      canvas.style.transform = "translate(" + state.panX + "px, " + state.panY + "px) scale(" + state.zoom + ")";
+      zoomValue.textContent = Math.round(state.zoom * 100) + "%";
+    }
+
+    function fitView() {
+      const viewportRect = viewport.getBoundingClientRect();
+      const scaleX = viewportRect.width / stage.width;
+      const scaleY = viewportRect.height / stage.height;
+      state.zoom = Math.max(0.35, Math.min(2.6, Math.min(scaleX, scaleY) * 0.95));
+      state.panX = (viewportRect.width - stage.width * state.zoom) / 2;
+      state.panY = Math.max(18, (viewportRect.height - stage.height * state.zoom) / 2);
+      updateCanvasTransform();
+    }
+
+    function setActualSize() {
+      const viewportRect = viewport.getBoundingClientRect();
+      state.zoom = 1;
+      state.panX = (viewportRect.width - stage.width) / 2;
+      state.panY = 22;
+      updateCanvasTransform();
+    }
+
+    function zoomAroundPoint(nextZoom, clientX, clientY) {
+      const clamped = Math.max(0.35, Math.min(2.6, nextZoom));
+      const rect = viewport.getBoundingClientRect();
+      const pointX = clientX - rect.left;
+      const pointY = clientY - rect.top;
+      state.panX = pointX - ((pointX - state.panX) / state.zoom) * clamped;
+      state.panY = pointY - ((pointY - state.panY) / state.zoom) * clamped;
+      state.zoom = clamped;
+      updateCanvasTransform();
+    }
+
+    function allParentIds(node, list = []) {
+      if (node.children && node.children.length) {
+        list.push(node.id);
+        node.children.forEach((child) => allParentIds(child, list));
+      }
+      return list;
+    }
+
+    function updateDetailPanel(node) {
+      detailKicker.textContent = node.kicker || "Roadmap node";
+      detailTitle.textContent = node.title.join(" ");
+      detailSummary.textContent = node.summary;
+      detailList.innerHTML = node.detail.map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
+      detailChildren.textContent = "Children: " + ((node.children || []).length);
+      detailHint.textContent = (node.children || []).length
+        ? (state.collapsed.has(node.id) ? "This branch is folded. Click it again to reopen it." : "This branch is open. Click it to collapse its children.")
+        : "Leaf node. Use the tree controls to change zoom or size.";
+    }
+
+    function renderTree(options = {}) {
+      const shouldFit = options.fit === true;
+      const m = metrics();
+      const layout = measureTree(roadmap, m);
+      assignPositions(layout, m.paddingX, 0, m);
+      const nodes = collectLayouts(layout);
+      const visibleIds = new Set(nodes.map((entry) => entry.node.id));
+
+      if (!visibleIds.has(state.selectedId)) {
+        state.selectedId = roadmap.id;
+      }
+
+      let maxX = 0;
+      let maxY = 0;
+
+      nodes.forEach((entry) => {
+        maxX = Math.max(maxX, entry.x + entry.box.width);
+        maxY = Math.max(maxY, entry.y + entry.box.height);
+      });
+
+      stage = {
+        width: Math.ceil(maxX + m.paddingX),
+        height: Math.ceil(maxY + m.paddingY)
+      };
+
+      const connectors = [];
+      nodes.forEach((entry) => {
+        entry.children.forEach((child) => {
+          connectors.push(renderConnector(entry, child));
+        });
+      });
+
+      const markup = [
+        "<svg class=\"tree-svg\" width=\"" + stage.width + "\" height=\"" + stage.height + "\" viewBox=\"0 0 " + stage.width + " " + stage.height + "\" role=\"img\" aria-label=\"Interactive roadmap tree\">",
+        connectors.join(""),
+        nodes.map((entry) => renderNode(entry, m)).join(""),
+        "</svg>"
+      ].join("");
+
+      canvas.style.width = stage.width + "px";
+      canvas.style.height = stage.height + "px";
+      canvas.innerHTML = markup;
+
+      const selected = nodeIndex.get(state.selectedId) || roadmap;
+      updateDetailPanel(selected);
+
+      if (shouldFit) {
+        fitView();
+      } else {
+        updateCanvasTransform();
+      }
+    }
+
+    function handleNodeClick(target) {
+      const nodeGroup = target.closest("[data-node-id]");
+      if (!nodeGroup || dragState.moved) {
+        dragState.moved = false;
+        return;
+      }
+
+      const node = nodeIndex.get(nodeGroup.getAttribute("data-node-id"));
+      if (!node) {
+        return;
+      }
+
+      state.selectedId = node.id;
+
+      if (node.children && node.children.length) {
+        if (state.collapsed.has(node.id)) {
+          state.collapsed.delete(node.id);
+        } else {
+          state.collapsed.add(node.id);
+        }
+      }
+
+      renderTree();
+    }
+
+    canvas.addEventListener("click", (event) => {
+      handleNodeClick(event.target);
+    });
+
+    viewport.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      const factor = event.deltaY < 0 ? 1.12 : 0.89;
+      zoomAroundPoint(state.zoom * factor, event.clientX, event.clientY);
+    }, { passive: false });
+
+    viewport.addEventListener("pointerdown", (event) => {
+      dragState.active = true;
+      dragState.pointerId = event.pointerId;
+      dragState.startX = event.clientX;
+      dragState.startY = event.clientY;
+      dragState.originX = state.panX;
+      dragState.originY = state.panY;
+      dragState.moved = false;
+      viewport.classList.add("dragging");
+      viewport.setPointerCapture(event.pointerId);
+    });
+
+    viewport.addEventListener("pointermove", (event) => {
+      if (!dragState.active || event.pointerId !== dragState.pointerId) {
+        return;
+      }
+
+      const dx = event.clientX - dragState.startX;
+      const dy = event.clientY - dragState.startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        dragState.moved = true;
+      }
+      state.panX = dragState.originX + dx;
+      state.panY = dragState.originY + dy;
+      updateCanvasTransform();
+    });
+
+    function endDrag(event) {
+      if (!dragState.active || event.pointerId !== dragState.pointerId) {
+        return;
+      }
+      dragState.active = false;
+      viewport.classList.remove("dragging");
+      viewport.releasePointerCapture(event.pointerId);
+      window.setTimeout(() => {
+        dragState.moved = false;
+      }, 0);
+    }
+
+    viewport.addEventListener("pointerup", endDrag);
+    viewport.addEventListener("pointercancel", endDrag);
+
+    document.querySelector(".toolbar").addEventListener("click", (event) => {
+      const action = event.target.getAttribute("data-action");
+      if (!action) {
+        return;
+      }
+
+      const rect = viewport.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      if (action === "zoom-in") {
+        zoomAroundPoint(state.zoom * 1.18, centerX, centerY);
+      }
+
+      if (action === "zoom-out") {
+        zoomAroundPoint(state.zoom * 0.85, centerX, centerY);
+      }
+
+      if (action === "fit") {
+        fitView();
+      }
+
+      if (action === "actual") {
+        setActualSize();
+      }
+
+      if (action === "expand") {
+        state.collapsed.clear();
+        renderTree({ fit: true });
+      }
+
+      if (action === "collapse") {
+        state.collapsed = new Set(allParentIds(roadmap).filter((id) => id !== roadmap.id));
+        renderTree({ fit: true });
+      }
+    });
+
+    treeSize.addEventListener("input", (event) => {
+      state.size = Number(event.target.value) / 100;
+      treeSizeValue.textContent = event.target.value + "%";
+      renderTree({ fit: true });
+    });
+
+    practiceFilters.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-filter]");
+      if (!chip) {
+        return;
+      }
+
+      activePracticeFilter = chip.getAttribute("data-filter");
+      practiceFilters.querySelectorAll("[data-filter]").forEach((button) => {
+        button.classList.toggle("active", button === chip);
+      });
+      renderPracticeMap();
+    });
+
+    window.addEventListener("resize", () => {
+      fitView();
+    });
+
+    renderPracticeMap();
+    renderTree({ fit: true });
+  </script>
+</body>
+</html>

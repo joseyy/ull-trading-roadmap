@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1620" viewBox="0 0 1500 1620" role="img" aria-labelledby="title desc">
+  <title id="title">Low-Latency Trading Systems Roadmap</title>
+  <desc id="desc">A tree-structured roadmap for becoming a low-latency trading systems engineer focused on HFT and quant infrastructure, with a shared systems trunk and branches for market-data systems, order-entry systems, and quant infrastructure systems.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#28313a" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .bg { fill: #f7f1e8; }
+      .connector { stroke: #4a5763; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .title { font-family: Georgia, "Times New Roman", serif; font-size: 31px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .title-dark { font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 700; fill: #173042; text-anchor: middle; }
+      .label { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 18px; fill: #24313a; text-anchor: middle; }
+      .label-small { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 16px; fill: #4a5560; text-anchor: middle; }
+      .label-light { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 16px; fill: #f3f8fb; text-anchor: middle; }
+      .node { rx: 22; ry: 22; filter: url(#shadow); }
+      .root { fill: #17485d; }
+      .trunk { fill: #d8e6e8; }
+      .core1 { fill: #dce8f1; }
+      .core2 { fill: #f3e0d0; }
+      .core3 { fill: #dcece1; }
+      .core4 { fill: #e8e2f1; }
+      .bridge { fill: #1f5568; }
+      .market { fill: #f8e2d1; }
+      .order { fill: #dcece1; }
+      .quant { fill: #e4e0f0; }
+      .outcome { fill: #18485d; }
+      .footer { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 20px; fill: #173042; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1500" height="1620"/>
+
+  <path class="connector" d="M750 132 L750 170"/>
+  <path class="connector" d="M750 246 L750 286"/>
+  <path class="connector" d="M180 286 L1320 286"/>
+  <path class="connector" d="M180 286 L180 320"/>
+  <path class="connector" d="M470 286 L470 320"/>
+  <path class="connector" d="M760 286 L760 320"/>
+  <path class="connector" d="M1050 286 L1050 320"/>
+  <path class="connector" d="M1320 286 L1320 320"/>
+  <path class="connector" d="M180 436 L180 466"/>
+  <path class="connector" d="M470 436 L470 466"/>
+  <path class="connector" d="M760 436 L760 466"/>
+  <path class="connector" d="M1050 436 L1050 466"/>
+  <path class="connector" d="M1320 436 L1320 466"/>
+  <path class="connector" d="M180 582 L750 582"/>
+  <path class="connector" d="M470 582 L750 582"/>
+  <path class="connector" d="M760 582 L750 582"/>
+  <path class="connector" d="M1050 582 L750 582"/>
+  <path class="connector" d="M1320 582 L750 582"/>
+  <path class="connector" d="M750 582 L750 642"/>
+  <path class="connector" d="M750 738 L750 784"/>
+  <path class="connector" d="M250 784 L1250 784"/>
+  <path class="connector" d="M250 784 L250 820"/>
+  <path class="connector" d="M750 784 L750 820"/>
+  <path class="connector" d="M1250 784 L1250 820"/>
+  <path class="connector" d="M250 936 L250 970"/>
+  <path class="connector" d="M750 936 L750 970"/>
+  <path class="connector" d="M1250 936 L1250 970"/>
+  <path class="connector" d="M250 1086 L250 1120"/>
+  <path class="connector" d="M750 1086 L750 1120"/>
+  <path class="connector" d="M1250 1086 L1250 1120"/>
+  <path class="connector" d="M250 1236 L250 1280"/>
+  <path class="connector" d="M750 1236 L750 1280"/>
+  <path class="connector" d="M1250 1236 L1250 1280"/>
+  <path class="connector" d="M250 1280 L750 1280"/>
+  <path class="connector" d="M1250 1280 L750 1280"/>
+  <path class="connector" d="M750 1280 L750 1334"/>
+
+  <g>
+    <rect class="node root" x="390" y="36" width="720" height="96"/>
+    <text class="title" x="750" y="76">Goal: Become a Low-Latency</text>
+    <text class="title" x="750" y="114">Trading Systems Engineer</text>
+  </g>
+
+  <g>
+    <rect class="node trunk" x="450" y="170" width="600" height="76"/>
+    <text class="title-dark" x="750" y="202">Build the Shared Systems Trunk First</text>
+    <text class="label-small" x="750" y="226">The same trunk powers HFT systems and quant infrastructure systems</text>
+  </g>
+
+  <g>
+    <rect class="node core1" x="40" y="320" width="280" height="116"/>
+    <text class="title-dark" x="180" y="356">C++ as Systems Language</text>
+    <text class="label-small" x="180" y="384">Lifetimes, layout, allocators,</text>
+    <text class="label-small" x="180" y="406">tooling and cost-aware design</text>
+  </g>
+
+  <g>
+    <rect class="node core2" x="330" y="320" width="280" height="116"/>
+    <text class="title-dark" x="470" y="356">CPU, Cache, Memory</text>
+    <text class="label-small" x="470" y="384">Coherence, false sharing,</text>
+    <text class="label-small" x="470" y="406">NUMA, huge pages, TLB</text>
+  </g>
+
+  <g>
+    <rect class="node core3" x="620" y="320" width="280" height="116"/>
+    <text class="title-dark" x="760" y="356">Concurrency and OS</text>
+    <text class="label-small" x="760" y="384">Atomics, queues, scheduler,</text>
+    <text class="label-small" x="760" y="406">futex, mmap, affinity</text>
+  </g>
+
+  <g>
+    <rect class="node core4" x="910" y="320" width="280" height="116"/>
+    <text class="title-dark" x="1050" y="356">Networking and I/O</text>
+    <text class="label-small" x="1050" y="384">TCP, UDP, multicast, epoll,</text>
+    <text class="label-small" x="1050" y="406">io_uring, NIC queues</text>
+  </g>
+
+  <g>
+    <rect class="node core1" x="1180" y="320" width="280" height="116"/>
+    <text class="title-dark" x="1320" y="356">Measurement and Market</text>
+    <text class="label-small" x="1320" y="384">perf, p99.9, replay, books,</text>
+    <text class="label-small" x="1320" y="406">protocols and safety</text>
+  </g>
+
+  <g>
+    <rect class="node bridge" x="430" y="642" width="640" height="96"/>
+    <text class="title" x="750" y="682">Apply the Trunk to Trading Systems</text>
+    <text class="label-light" x="750" y="710">Build for bounded latency, correctness, recovery, and observability</text>
+  </g>
+
+  <g>
+    <rect class="node market" x="40" y="820" width="420" height="116"/>
+    <text class="title-dark" x="250" y="856">Market-Data Systems</text>
+    <text class="label-small" x="250" y="884">UDP multicast feed handlers,</text>
+    <text class="label-small" x="250" y="906">gap detection, normalization</text>
+  </g>
+
+  <g>
+    <rect class="node order" x="540" y="820" width="420" height="116"/>
+    <text class="title-dark" x="750" y="856">Order-Entry and Execution</text>
+    <text class="label-small" x="750" y="884">Gateways, sessions, risk checks,</text>
+    <text class="label-small" x="750" y="906">killswitches, deterministic paths</text>
+  </g>
+
+  <g>
+    <rect class="node quant" x="1040" y="820" width="420" height="116"/>
+    <text class="title-dark" x="1250" y="856">Quant Infrastructure Systems</text>
+    <text class="label-small" x="1250" y="884">Replay, simulation, historical data,</text>
+    <text class="label-small" x="1250" y="906">execution analytics, research-serving</text>
+  </g>
+
+  <g>
+    <rect class="node market" x="40" y="970" width="420" height="116"/>
+    <text class="title-dark" x="250" y="1006">Project: Feed Handler</text>
+    <text class="label-small" x="250" y="1034">Sequence tracking, snapshots,</text>
+    <text class="label-small" x="250" y="1056">replay hooks, order-book updates</text>
+  </g>
+
+  <g>
+    <rect class="node order" x="540" y="970" width="420" height="116"/>
+    <text class="title-dark" x="750" y="1006">Project: Order Gateway</text>
+    <text class="label-small" x="750" y="1034">Ack, reject, fill handling,</text>
+    <text class="label-small" x="750" y="1056">risk limits, session state</text>
+  </g>
+
+  <g>
+    <rect class="node quant" x="1040" y="970" width="420" height="116"/>
+    <text class="title-dark" x="1250" y="1006">Project: Replay and Analytics</text>
+    <text class="label-small" x="1250" y="1034">Historical capture, simulation,</text>
+    <text class="label-small" x="1250" y="1056">timestamps, slippage, observability</text>
+  </g>
+
+  <g>
+    <rect class="node market" x="40" y="1120" width="420" height="116"/>
+    <text class="title-dark" x="250" y="1156">Project: Latency Lab</text>
+    <text class="label-small" x="250" y="1184">CPU pinning, buffers, batching,</text>
+    <text class="label-small" x="250" y="1206">offloads, virtualization jitter</text>
+  </g>
+
+  <g>
+    <rect class="node order" x="540" y="1120" width="420" height="116"/>
+    <text class="title-dark" x="750" y="1156">Project: Risk Engine</text>
+    <text class="label-small" x="750" y="1184">Bounded notional, rate, and</text>
+    <text class="label-small" x="750" y="1206">duplicate-order controls</text>
+  </g>
+
+  <g>
+    <rect class="node quant" x="1040" y="1120" width="420" height="116"/>
+    <text class="title-dark" x="1250" y="1156">Project: Data Plant</text>
+    <text class="label-small" x="1250" y="1184">Normalized storage, replayable data,</text>
+    <text class="label-small" x="1250" y="1206">research and production reuse</text>
+  </g>
+
+  <g>
+    <rect class="node outcome" x="410" y="1334" width="680" height="98"/>
+    <text class="title" x="750" y="1374">Outcome: Engineer Who Can Build</text>
+    <text class="title" x="750" y="1411">the Low-Level Systems HFT and Quant Teams Use</text>
+  </g>
+
+  <text class="footer" x="750" y="1502">Best mindset: treat HFT and quant infra as applications of one strong low-level trading systems foundation.</text>
+</svg>

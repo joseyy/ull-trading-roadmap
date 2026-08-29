@@ -1,0 +1,37 @@
+{
+  "name": "ull-trading-roadmap",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "predev": "node scripts/scan-resources.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/scan-resources.mjs",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "check": "node scripts/check-content.mjs",
+    "scan": "node scripts/scan-resources.mjs",
+    "outline": "node scripts/outline.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.11.2",
+    "elkjs": "^0.12.0",
+    "pdfjs-dist": "^6.2.108",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.18.2",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.2.1"
+  }
+}

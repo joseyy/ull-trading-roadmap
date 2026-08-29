@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets.
+.env
+.env.local
+
+# Local machine state — paths and command history, not portable.
+.claude/settings.local.json
+
+# Third-party source material. Studied locally, never redistributed.
+reference/
+
+# Personal / copyrighted material — never version these.
+public/resources/**
+!public/resources/.gitkeep
+!public/resources/manifest.json
